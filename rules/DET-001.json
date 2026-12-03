@@ -10,18 +10,29 @@
     "product": "windows",
     "EventID": 1
   },
-  "selection": {
-    "Image|endswith": [
-      "\\powershell.exe",
-      "\\pwsh.exe"
-    ],
-    "CommandLine|re": [
-      "\\s-e(nc|ncodedcommand)?\\s+[a-z0-9+/=]{20,}"
-    ]
-  },
+  "selection": [
+    {
+      "Image|endswith": [
+        "\\powershell.exe",
+        "\\pwsh.exe"
+      ],
+      "CommandLine|re": [
+        "^\\s*(\"[^\"]*\"|[^\\s]+)(\\s+[-/\u2013\u2014\u2015](w\\w*|ex\\w*|ep|v\\w*|i\\w*|o\\w*|conf\\w*|ps\\w*|wd|se\\w*|cus\\w*)\\s+(\"[^\"]*\"|[^\\s]+)|\\s+[-/\u2013\u2014\u2015](?!e)\\w+)*\\s+[-/\u2013\u2014\u2015](e|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand|ec)\\s+[\"\\']?[a-z0-9+/=]{12,}"
+      ]
+    },
+    {
+      "OriginalFileName": [
+        "PowerShell.EXE",
+        "pwsh.dll"
+      ],
+      "CommandLine|re": [
+        "^\\s*(\"[^\"]*\"|[^\\s]+)(\\s+[-/\u2013\u2014\u2015](w\\w*|ex\\w*|ep|v\\w*|i\\w*|o\\w*|conf\\w*|ps\\w*|wd|se\\w*|cus\\w*)\\s+(\"[^\"]*\"|[^\\s]+)|\\s+[-/\u2013\u2014\u2015](?!e)\\w+)*\\s+[-/\u2013\u2014\u2015](e|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand|ec)\\s+[\"\\']?[a-z0-9+/=]{12,}"
+      ]
+    }
+  ],
   "filter": {
-    "ParentImage|endswith": [
-      "\\ccmexec.exe"
+    "ParentImage": [
+      "C:\\Windows\\CCM\\CcmExec.exe"
     ]
   },
   "falsepositives": [

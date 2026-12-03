@@ -16,7 +16,9 @@
       "StopLogging",
       "DeleteTrail",
       "UpdateTrail",
-      "PutEventSelectors"
+      "PutEventSelectors",
+      "StopEventDataStoreIngestion",
+      "DeleteEventDataStore"
     ]
   },
   "falsepositives": [

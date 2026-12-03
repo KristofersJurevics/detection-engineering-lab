@@ -6,13 +6,19 @@
       "EventID": 1102,
       "Channel": "Security",
       "SubjectUserName": "eve"
-    }
-  ],
-  "tn": [
+    },
     {
       "UtcTime": "2026-10-30T10:07:01Z",
       "product": "windows",
       "EventID": 104,
+      "Channel": "System"
+    }
+  ],
+  "tn": [
+    {
+      "UtcTime": "2026-10-30T10:07:02Z",
+      "product": "windows",
+      "EventID": 6005,
       "Channel": "System"
     }
   ]

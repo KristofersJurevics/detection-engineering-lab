@@ -19,10 +19,10 @@ rules/*.json ──► detlab engine ──► alerts ──► SOC triage
 | DET-001 | Encoded PowerShell | T1059.001, T1027 | high |
 | DET-002 | LSASS memory access (credential dumping) | T1003.001 | critical |
 | DET-003 | Office app spawning a shell (malicious macro) | T1566.001, T1204.002 | high |
-| DET-004 | Brute force / password spray (**threshold rule**: 5 failures / 60 s / source IP) | T1110.001, T1110.003 | medium |
+| DET-004 | Brute force / password spray (**threshold rule**: 5 failures / 60 s, or 5 distinct accounts / 10 min, per source IP; NTLM 4625 and Kerberos 4771) | T1110.001, T1110.003 | medium |
 | DET-005 | Scheduled-task persistence | T1053.005 | medium |
-| DET-006 | Shadow-copy deletion (ransomware precursor) | T1490 | critical |
-| DET-007 | Security log cleared | T1070.001 | high |
+| DET-006 | Shadow-copy / backup deletion, boot recovery disabled (ransomware precursor) | T1490 | critical |
+| DET-007 | Security or System event log cleared | T1070.001 | high |
 | DET-008 | `curl \| sh` remote script execution (Linux) | T1105, T1059.004 | high |
 | DET-009 | CloudTrail stopped/deleted (AWS) | T1562.008 | critical |
 
@@ -33,7 +33,8 @@ The full tactic-by-technique matrix is in [`docs/coverage.md`](docs/coverage.md)
 - **Every rule has to ship with fixtures.** CI fails if a rule is missing a true-positive or true-negative event.
 - **Tuned filters.** Known-good parents such as SCCM, Defender, and msiexec are filtered, and each filter has a
   true negative proving it works.
-- **Stateful detections.** Sliding-window thresholds grouped by a field, alerting once per group.
+- **Stateful detections.** Sliding-window thresholds grouped by a field (optionally counting distinct values),
+  alerting once per group.
 - **Required metadata.** Severity, ATT&CK mapping, and documented false positives on every rule.
 - **Fail-safe parsing.** Unknown match modifiers raise an error at load time instead of silently never matching.
 
@@ -56,14 +57,17 @@ real telemetry, for example from an Atomic Red Team run in an isolated lab.
 {
   "id": "DET-004", "title": "Password spraying / brute force from one source", "level": "medium",
   "attack": ["T1110.001", "T1110.003"],
-  "logsource": {"product": "windows", "EventID": 4625},
-  "selection": {"LogonType": [3, 10]},
-  "threshold": {"count": 5, "window_s": 60, "group_by": "IpAddress"},
+  "logsource": {"product": "windows", "EventID": [4625, 4771]},
+  "selection": [{"EventID": 4625, "LogonType": [3, 8, 10]}, {"EventID": 4771}],
+  "threshold": [{"count": 5, "window_s": 60, "group_by": "IpAddress"},
+                {"count": 5, "window_s": 600, "group_by": "IpAddress", "distinct": "TargetUserName"}],
   "falsepositives": ["Service account with a stale password"]
 }
 ```
 
-Match modifiers: `equals` (default), `contains`, `startswith`, `endswith`, `re`. All of them are case-insensitive.
+Match modifiers: `equals` (default), `contains`, `startswith`, `endswith`, `re`. All of them are case-insensitive
+(patterns are lowercased too, so write `[^\s]` rather than `\S` in a regex). A list means "any of": a logsource value,
+the selection (a list of blocks, as in Sigma), or the threshold. A rule still alerts once per group.
 
 ## Next steps
 

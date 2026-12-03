@@ -1,17 +1,21 @@
 {
   "id": "DET-007",
-  "title": "Security event log cleared",
+  "title": "Windows event log cleared",
   "level": "high",
   "attack": [
     "T1070.001"
   ],
   "logsource": {
     "product": "windows",
-    "EventID": 1102
+    "EventID": [
+      1102,
+      104
+    ]
   },
   "selection": {
     "Channel": [
-      "Security"
+      "Security",
+      "System"
     ]
   },
   "falsepositives": [
