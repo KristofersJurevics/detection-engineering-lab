@@ -12,7 +12,9 @@
   },
   "selection": {
     "CommandLine|re": [
-      "(curl|wget)\\b[^|]*\\|\\s*(sudo\\s+)?(ba|z|da)?sh\\b"
+      "(curl|wget)\\b[^|]*(\\|&?\\s*[^|\\s][^|]*)*\\|&?\\s*(([^\\s]*/)?(sudo|doas|env|nice|nohup|exec|stdbuf|timeout)\\b[^|]*?\\s+)*([^\\s]*/)?(ba|z|da|k|mk|a)?sh\\b",
+      "\\b(ba|z|da|k|mk|a)?sh\\b\\s+(-[^\\s]+\\s+)*<\\(\\s*(curl|wget)\\b",
+      "\\b(ba|z|da|k|mk|a)?sh\\b\\s+(-[^\\s]+\\s+)*-\\w*c\\s+[\\\"']?(\\$\\(|`)\\s*(curl|wget)\\b"
     ]
   },
   "falsepositives": [

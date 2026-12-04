@@ -8,19 +8,37 @@
   ],
   "logsource": {
     "product": "windows",
-    "EventID": 4625
-  },
-  "selection": {
-    "LogonType": [
-      3,
-      10
+    "EventID": [
+      4625,
+      4771
     ]
   },
-  "threshold": {
-    "count": 5,
-    "window_s": 60,
-    "group_by": "IpAddress"
-  },
+  "selection": [
+    {
+      "EventID": 4625,
+      "LogonType": [
+        3,
+        8,
+        10
+      ]
+    },
+    {
+      "EventID": 4771
+    }
+  ],
+  "threshold": [
+    {
+      "count": 5,
+      "window_s": 60,
+      "group_by": "IpAddress"
+    },
+    {
+      "count": 5,
+      "window_s": 600,
+      "group_by": "IpAddress",
+      "distinct": "TargetUserName"
+    }
+  ],
   "falsepositives": [
     "Service account with a stale password"
   ]

@@ -12,6 +12,9 @@ A rule is JSON:
 
 Selection semantics: every field must match (AND). The values listed for one field are OR'd.
 A filter removes known-good matches. A threshold turns per-event matches into an aggregate alert.
+Lists mean "any of": a logsource value may list several values, "selection" may be a list of blocks
+(as in Sigma), and "threshold" may be a list. A threshold with "distinct": "Field" counts distinct values
+of that field in the window instead of events. A rule alerts once per group, whichever threshold trips first.
 """
 import json
 import re
@@ -53,6 +56,10 @@ def _field_matches(event: dict, key: str, patterns) -> bool:
     return any(fn(value, str(p).lower()) for p in patterns)
 
 
+def _as_list(v) -> list:
+    return v if isinstance(v, list) else [v]
+
+
 def _block_matches(event: dict, block: dict) -> bool:
     return bool(block) and all(_field_matches(event, k, v) for k, v in block.items())
 
@@ -62,16 +69,16 @@ class Rule:
         self.spec = spec
         self.id = spec["id"]
         self.logsource = spec.get("logsource", {})
-        for key in list(spec.get("selection", {})) + list(spec.get("filter", {})):
+        for key in [k for b in _as_list(spec.get("selection", {})) + [spec.get("filter", {})] for k in b]:
             mod = key.partition("|")[2] or "equals"
             if mod not in MODIFIERS:
                 raise ValueError(f"{self.id}: unknown modifier '{mod}'")
 
     def matches(self, event: dict) -> bool:
         for k, v in self.logsource.items():
-            if event.get(k) != v:
+            if event.get(k) not in _as_list(v):
                 return False
-        if not _block_matches(event, self.spec["selection"]):
+        if not any(_block_matches(event, b) for b in _as_list(self.spec["selection"])):
             return False
         return not _block_matches(event, self.spec.get("filter", {}))
 
@@ -96,19 +103,21 @@ def run(rules: list[Rule], events: list[dict]) -> list[Alert]:
         if not th:
             alerts += [rule.alert([e]) for e in events if rule.matches(e)]
             continue
-        windows: dict[str, deque] = defaultdict(deque)
+        windows: dict[tuple, deque] = defaultdict(deque)
         fired: set[str] = set()
         for e in events:
             if not rule.matches(e):
                 continue
-            key = str(e.get(th["group_by"], "?"))
-            win = windows[key]
-            win.append(e)
-            while _ts(e) - _ts(win[0]) > th["window_s"]:
-                win.popleft()
-            if len(win) >= th["count"] and key not in fired:
-                fired.add(key)
-                alerts.append(rule.alert(list(win)))
+            for i, t in enumerate(_as_list(th)):
+                key = str(e.get(t["group_by"], "?"))
+                win = windows[i, key]
+                win.append(e)
+                while _ts(e) - _ts(win[0]) > t["window_s"]:
+                    win.popleft()
+                n = len({str(x.get(t["distinct"])).lower() for x in win}) if "distinct" in t else len(win)
+                if n >= t["count"] and key not in fired:
+                    fired.add(key)
+                    alerts.append(rule.alert(list(win)))
     return alerts
 
 

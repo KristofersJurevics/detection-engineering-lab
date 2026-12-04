@@ -53,7 +53,43 @@ class IntrusionDay(unittest.TestCase):
     def test_all_rules_fire_on_simulated_day(self):
         alerts = run(list(RULES.values()), load_events(ROOT / "data" / "intrusion-day.jsonl"))
         self.assertEqual({a.rule_id for a in alerts}, set(RULES))
-        self.assertEqual(len(alerts), len(RULES), "no duplicate or noise alerts")
+        expected = sum(len(run([r], json.loads((FIXTURES / f"{rid}.json").read_text(encoding="utf-8"))["tp"]))
+                       for rid, r in RULES.items())
+        self.assertEqual(len(alerts), expected, "no duplicate or noise alerts")
+
+
+class ClosedGaps(unittest.TestCase):
+    """Evasions that used to slip past a rule (tests/evasions.json), and near-misses that must stay quiet."""
+    EVASIONS = json.loads((ROOT / "tests" / "evasions.json").read_text(encoding="utf-8"))
+
+    def check(self, rid):
+        for case in self.EVASIONS[rid]["caught"]:
+            with self.subTest(rule=rid, caught=case["name"]):
+                self.assertIn(rid, {a.rule_id for a in run([RULES[rid]], case["events"])})
+        for case in self.EVASIONS[rid]["quiet"]:
+            with self.subTest(rule=rid, quiet=case["name"]):
+                self.assertEqual(run([RULES[rid]], case["events"]), [])
+
+    def test_det001_encoded_powershell_variants(self):
+        self.check("DET-001")   # -ec/-en prefixes, dash and slash switches, short payloads, renamed binary, fake ccmexec
+
+    def test_det002_any_vm_read_access(self):
+        self.check("DET-002")   # any PROCESS_VM_READ mask; msmpeng.exe trusted only in Defender's folder
+
+    def test_det004_slow_spray_type8_kerberos(self):
+        self.check("DET-004")   # 5 accounts in 10 min, logon type 8, event 4771
+
+    def test_det006_wmic_wbadmin_bcdedit(self):
+        self.check("DET-006")   # wmic switches/where/path, wbadmin systemstatebackup, bcdedit recoveryenabled no
+
+    def test_det007_system_log_cleared(self):
+        self.check("DET-007")   # event 104 in the System log is T1070.001 too
+
+    def test_det008_shell_pipe_variants(self):
+        self.check("DET-008")   # shell by path, sudo flags, |&, env, ksh, relay stages, <(curl), -c "$(curl)"
+
+    def test_det009_cloudtrail_lake(self):
+        self.check("DET-009")   # StopEventDataStoreIngestion, DeleteEventDataStore
 
 
 if __name__ == "__main__":

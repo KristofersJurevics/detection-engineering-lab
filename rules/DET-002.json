@@ -13,18 +13,16 @@
     "TargetImage|endswith": [
       "\\lsass.exe"
     ],
-    "GrantedAccess": [
-      "0x1010",
-      "0x1410",
-      "0x1fffff",
-      "0x1438"
+    "GrantedAccess|re": [
+      "^0x([1-9a-f][0-9a-f]*)?[13579bdf][0-9a-f]$"
     ]
   },
   "filter": {
-    "SourceImage|endswith": [
-      "\\msmpeng.exe",
-      "\\wininit.exe",
-      "\\csrss.exe"
+    "SourceImage|re": [
+      "^c:\\\\programdata\\\\microsoft\\\\windows defender\\\\(platform\\\\[^\\\\]+\\\\)?msmpeng\\.exe$",
+      "^c:\\\\program files\\\\windows defender\\\\msmpeng\\.exe$",
+      "\\\\wininit\\.exe$",
+      "\\\\csrss\\.exe$"
     ]
   },
   "falsepositives": [

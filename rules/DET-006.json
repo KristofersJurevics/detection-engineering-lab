@@ -1,6 +1,6 @@
 {
   "id": "DET-006",
-  "title": "Shadow copy / backup catalog deletion",
+  "title": "Shadow copy, backup or boot recovery removal",
   "level": "critical",
   "attack": [
     "T1490"
@@ -12,8 +12,9 @@
   "selection": {
     "CommandLine|re": [
       "vssadmin(\\.exe)?\\s+delete\\s+shadows",
-      "wmic(\\.exe)?\\s+shadowcopy\\s+delete",
-      "wbadmin(\\.exe)?\\s+delete\\s+catalog"
+      "wmic(\\.exe)?\\s+(/[^\\s]+\\s+)*(path\\s+win32_)?shadowcopy\\b.*\\sdelete\\b",
+      "wbadmin(\\.exe)?\\s+delete\\s+(catalog|systemstatebackup)",
+      "bcdedit(\\.exe)?\\s.*\\brecoveryenabled\\s+(no|off|false|0)\\b"
     ]
   },
   "falsepositives": [
