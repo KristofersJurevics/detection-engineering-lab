@@ -1,6 +1,6 @@
 # Detection Engineering Lab: Detection-as-Code
 
-![ci](https://github.com/Saivignesh-1177/detection-engineering-lab/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/Saivignesh-1177/detection-engineering-lab/actions/workflows/ci.yml/badge.svg) [![license](https://img.shields.io/github/license/Saivignesh-1177/detection-engineering-lab)](LICENSE)
 
 A Sigma-inspired detection pipeline written from scratch: **rules as code, unit-tested like software, mapped
 to MITRE ATT&CK, and gated in CI**. It covers Windows (Sysmon / Security log), Linux (auditd execve), and AWS
