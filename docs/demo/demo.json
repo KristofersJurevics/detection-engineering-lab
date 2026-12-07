@@ -1,5 +1,5 @@
 {
-  "title": "detection-engineering-lab: test the rules, then replay a simulated intrusion",
+  "title": "detection-engineering-lab: tests, then a simulated intrusion",
   "out": "docs/demo/demo.svg",
   "accent": "#c92a2a",
   "width_cols": 66,
