@@ -7,19 +7,25 @@ permissions:
 jobs:
   detections:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Generated content is up to date
         run: |
           python tools/build_content.py
           python -m detlab coverage
+          python tools/render_heatmap.py
           git diff --exit-code
       - name: Detection unit tests
         run: python -m unittest -v
+      - name: Per-rule results
+        run: python tools/results.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Replay simulated intrusion
         run: python -m detlab hunt data/intrusion-day.jsonl || test $? -eq 1

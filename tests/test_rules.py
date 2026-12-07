@@ -2,6 +2,8 @@
 
 This is the detection-as-code contract. A rule without a fixture fails CI.
 """
+import contextlib
+import io
 import json
 import unittest
 from pathlib import Path
@@ -56,6 +58,18 @@ class IntrusionDay(unittest.TestCase):
         expected = sum(len(run([r], json.loads((FIXTURES / f"{rid}.json").read_text(encoding="utf-8"))["tp"]))
                        for rid, r in RULES.items())
         self.assertEqual(len(alerts), expected, "no duplicate or noise alerts")
+
+
+class Cli(unittest.TestCase):
+    def test_hunt_text_format_one_line_per_alert(self):
+        from detlab.__main__ import main
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = main(["hunt", str(ROOT / "data" / "intrusion-day.jsonl"), "--format", "text"])
+        lines = out.getvalue().splitlines()
+        self.assertEqual(rc, 1, "critical alerts exit 1")
+        self.assertEqual(len(lines), int(err.getvalue().split()[1]))
+        self.assertTrue(all(ln.split()[1].startswith("DET-") for ln in lines))
 
 
 class ClosedGaps(unittest.TestCase):

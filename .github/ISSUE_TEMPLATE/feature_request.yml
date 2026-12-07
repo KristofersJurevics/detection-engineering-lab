@@ -1,0 +1,32 @@
+name: Feature or rule request
+description: Suggest a new rule, an engine feature, or a missing evasion case.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - New detection rule
+        - Evasion or near-miss case for an existing rule
+        - Engine or CLI feature
+        - Docs or tooling
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want and why
+      description: For a rule, name the behaviour and the ATT&CK technique. For an engine feature, the use case.
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Example events
+      description: A trimmed, synthetic event that should fire (and one that should not, if you have it). No real hostnames, accounts or secrets.
+      render: json
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

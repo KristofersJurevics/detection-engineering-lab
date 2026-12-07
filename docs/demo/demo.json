@@ -1,0 +1,13 @@
+{
+  "title": "detection-engineering-lab: test the rules, then replay a simulated intrusion",
+  "out": "docs/demo/demo.svg",
+  "width_cols": 116,
+  "steps": [
+    {"cmd": "python -m unittest", "max_lines": 6, "keep": "tail", "expect_exit": 0,
+     "colours": [["^OK", "#7ee787"], ["FAIL|Error", "#ff7b72"]]},
+    {"cmd": "python -m detlab hunt data/intrusion-day.jsonl --format text", "max_lines": 12, "expect_exit": 1,
+     "colours": [["^CRITICAL", "#ff7b72"], ["^HIGH", "#ffa657"], ["^MEDIUM", "#e3b341"], ["^# ", "#7d8590"]]},
+    {"cmd": "python tools/results.py --format text", "max_lines": 14, "expect_exit": 0,
+     "colours": [["MISSED|FIRED", "#ff7b72"], ["cases behave as expected", "#7ee787"], ["^Rule", "#7d8590"]]}
+  ]
+}

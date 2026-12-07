@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1586" height="394" viewBox="0 0 1586 394" role="img" aria-label="ATT&amp;CK coverage of the detection-engineering-lab rule pack">
+<title>ATT&amp;CK coverage: techniques per tactic, shaded by passing test cases</title>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}</style>
+<rect width="1586" height="394" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="16" y="30" font-size="17" font-weight="600" fill="#1f2328">ATT&amp;CK coverage of the rule pack</text>
+<text x="16" y="52" font-size="12.5" fill="#59636e">13 techniques, 9 rules, 7 of 12 tactics. 58/58 test cases pass. Each cell: technique, rules, passing cases.</text>
+<text x="78.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Initial Access</text>
+<g><title>T1566.001 Phishing attachment: DET-003, 2/2 cases pass</title><rect x="16" y="92" width="124" height="64" rx="4" fill="#84b9f3"/><text x="24" y="110" font-size="12" font-weight="600" fill="#0b1f3a">T1566.001</text><text x="24" y="126" font-size="10.5" fill="#0b1f3a">Phishing attachment</text><text x="24" y="144" font-size="10.5" fill="#0b1f3a">DET-003 · 2/2</text></g>
+<text x="208.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Execution</text>
+<g><title>T1059.001 PowerShell: DET-001, 13/13 cases pass</title><rect x="146" y="92" width="124" height="64" rx="4" fill="#0e3d7e"/><text x="154" y="110" font-size="12" font-weight="600" fill="#ffffff">T1059.001</text><text x="154" y="126" font-size="10.5" fill="#ffffff">PowerShell</text><text x="154" y="144" font-size="10.5" fill="#ffffff">DET-001 · 13/13</text></g>
+<g><title>T1059.004 Unix shell: DET-008, 11/11 cases pass</title><rect x="146" y="162" width="124" height="64" rx="4" fill="#0e3d7e"/><text x="154" y="180" font-size="12" font-weight="600" fill="#ffffff">T1059.004</text><text x="154" y="196" font-size="10.5" fill="#ffffff">Unix shell</text><text x="154" y="214" font-size="10.5" fill="#ffffff">DET-008 · 11/11</text></g>
+<g><title>T1204.002 Malicious file: DET-003, 2/2 cases pass</title><rect x="146" y="232" width="124" height="64" rx="4" fill="#84b9f3"/><text x="154" y="250" font-size="12" font-weight="600" fill="#0b1f3a">T1204.002</text><text x="154" y="266" font-size="10.5" fill="#0b1f3a">Malicious file</text><text x="154" y="284" font-size="10.5" fill="#0b1f3a">DET-003 · 2/2</text></g>
+<text x="338.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Persistence</text>
+<g><title>T1053.005 Scheduled task: DET-005, 2/2 cases pass</title><rect x="276" y="92" width="124" height="64" rx="4" fill="#84b9f3"/><text x="284" y="110" font-size="12" font-weight="600" fill="#0b1f3a">T1053.005</text><text x="284" y="126" font-size="10.5" fill="#0b1f3a">Scheduled task</text><text x="284" y="144" font-size="10.5" fill="#0b1f3a">DET-005 · 2/2</text></g>
+<text x="468.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Privilege Escalation</text>
+<rect x="406.5" y="92.5" width="123" height="63" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="468.0" y="128.0" font-size="11" fill="#59636e" text-anchor="middle">no rule yet</text>
+<text x="598.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Defense Evasion</text>
+<g><title>T1027 Obfuscated files: DET-001, 13/13 cases pass</title><rect x="536" y="92" width="124" height="64" rx="4" fill="#0e3d7e"/><text x="544" y="110" font-size="12" font-weight="600" fill="#ffffff">T1027</text><text x="544" y="126" font-size="10.5" fill="#ffffff">Obfuscated files</text><text x="544" y="144" font-size="10.5" fill="#ffffff">DET-001 · 13/13</text></g>
+<g><title>T1070.001 Clear Windows logs: DET-007, 4/4 cases pass</title><rect x="536" y="162" width="124" height="64" rx="4" fill="#338ced"/><text x="544" y="180" font-size="12" font-weight="600" fill="#0b1f3a">T1070.001</text><text x="544" y="196" font-size="10.5" fill="#0b1f3a">Clear Windows logs</text><text x="544" y="214" font-size="10.5" fill="#0b1f3a">DET-007 · 4/4</text></g>
+<g><title>T1562.008 Disable cloud logs: DET-009, 4/4 cases pass</title><rect x="536" y="232" width="124" height="64" rx="4" fill="#338ced"/><text x="544" y="250" font-size="12" font-weight="600" fill="#0b1f3a">T1562.008</text><text x="544" y="266" font-size="10.5" fill="#0b1f3a">Disable cloud logs</text><text x="544" y="284" font-size="10.5" fill="#0b1f3a">DET-009 · 4/4</text></g>
+<text x="728.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Credential Access</text>
+<g><title>T1003.001 LSASS memory: DET-002, 7/7 cases pass</title><rect x="666" y="92" width="124" height="64" rx="4" fill="#1b64be"/><text x="674" y="110" font-size="12" font-weight="600" fill="#ffffff">T1003.001</text><text x="674" y="126" font-size="10.5" fill="#ffffff">LSASS memory</text><text x="674" y="144" font-size="10.5" fill="#ffffff">DET-002 · 7/7</text></g>
+<g><title>T1110.001 Password guessing: DET-004, 6/6 cases pass</title><rect x="666" y="162" width="124" height="64" rx="4" fill="#338ced"/><text x="674" y="180" font-size="12" font-weight="600" fill="#0b1f3a">T1110.001</text><text x="674" y="196" font-size="10.5" fill="#0b1f3a">Password guessing</text><text x="674" y="214" font-size="10.5" fill="#0b1f3a">DET-004 · 6/6</text></g>
+<g><title>T1110.003 Password spraying: DET-004, 6/6 cases pass</title><rect x="666" y="232" width="124" height="64" rx="4" fill="#338ced"/><text x="674" y="250" font-size="12" font-weight="600" fill="#0b1f3a">T1110.003</text><text x="674" y="266" font-size="10.5" fill="#0b1f3a">Password spraying</text><text x="674" y="284" font-size="10.5" fill="#0b1f3a">DET-004 · 6/6</text></g>
+<text x="858.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Discovery</text>
+<rect x="796.5" y="92.5" width="123" height="63" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="858.0" y="128.0" font-size="11" fill="#59636e" text-anchor="middle">no rule yet</text>
+<text x="988.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Lateral Movement</text>
+<rect x="926.5" y="92.5" width="123" height="63" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="988.0" y="128.0" font-size="11" fill="#59636e" text-anchor="middle">no rule yet</text>
+<text x="1118.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Collection</text>
+<rect x="1056.5" y="92.5" width="123" height="63" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="1118.0" y="128.0" font-size="11" fill="#59636e" text-anchor="middle">no rule yet</text>
+<text x="1248.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Command and Control</text>
+<g><title>T1105 Ingress tool transfer: DET-008, 11/11 cases pass</title><rect x="1186" y="92" width="124" height="64" rx="4" fill="#0e3d7e"/><text x="1194" y="110" font-size="12" font-weight="600" fill="#ffffff">T1105</text><text x="1194" y="126" font-size="10.5" fill="#ffffff">Ingress tool transfer</text><text x="1194" y="144" font-size="10.5" fill="#ffffff">DET-008 · 11/11</text></g>
+<text x="1378.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Exfiltration</text>
+<rect x="1316.5" y="92.5" width="123" height="63" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="1378.0" y="128.0" font-size="11" fill="#59636e" text-anchor="middle">no rule yet</text>
+<text x="1508.0" y="80" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">Impact</text>
+<g><title>T1490 Inhibit recovery: DET-006, 9/9 cases pass</title><rect x="1446" y="92" width="124" height="64" rx="4" fill="#1b64be"/><text x="1454" y="110" font-size="12" font-weight="600" fill="#ffffff">T1490</text><text x="1454" y="126" font-size="10.5" fill="#ffffff">Inhibit recovery</text><text x="1454" y="144" font-size="10.5" fill="#ffffff">DET-006 · 9/9</text></g>
+<text x="16" y="336" font-size="11.5" fill="#1f2328">Passing test cases per technique</text>
+<rect x="216" y="324" width="26" height="16" rx="3" fill="#84b9f3"/><text x="248" y="337" font-size="11.5" fill="#1f2328">1-3</text>
+<rect x="308" y="324" width="26" height="16" rx="3" fill="#338ced"/><text x="340" y="337" font-size="11.5" fill="#1f2328">4-6</text>
+<rect x="400" y="324" width="26" height="16" rx="3" fill="#1b64be"/><text x="432" y="337" font-size="11.5" fill="#1f2328">7-10</text>
+<rect x="492" y="324" width="26" height="16" rx="3" fill="#0e3d7e"/><text x="524" y="337" font-size="11.5" fill="#1f2328">11+</text>
+<text x="16" y="372" font-size="11" fill="#59636e">Generated by tools/render_heatmap.py from rules/*.json, tests/fixtures and tests/evasions.json. One primary tactic per technique, as in docs/coverage.md. Synthetic test data.</text>
+</svg>

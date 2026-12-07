@@ -1,6 +1,7 @@
 """CLI.
 
-  python -m detlab hunt data/intrusion-day.jsonl     # run all rules over a log file
+  python -m detlab hunt data/intrusion-day.jsonl     # run all rules over a log file (JSON lines)
+  python -m detlab hunt data/intrusion-day.jsonl --format text   # one aligned line per alert
   python -m detlab coverage                          # write docs/coverage.md (ATT&CK matrix)
 """
 import argparse
@@ -19,9 +20,13 @@ TACTICS = {
 }
 
 
-def hunt(path: str) -> int:
+def hunt(path: str, fmt: str = "jsonl") -> int:
     alerts = run(load_rules(ROOT / "rules"), load_events(path))
     for a in alerts:
+        if fmt == "text":
+            print(f"{a.level.upper():<8} {a.rule_id}  {a.events[0]['UtcTime']}  {len(a.events):>2} ev  "
+                  f"{','.join(a.attack):<20} {a.title}")
+            continue
         print(json.dumps({"rule": a.rule_id, "level": a.level, "title": a.title,
                           "attack": a.attack, "first_event": a.events[0]["UtcTime"], "events": len(a.events)}))
     print(f"# {len(alerts)} alerts", file=sys.stderr)
@@ -46,10 +51,11 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     h = sub.add_parser("hunt")
     h.add_argument("logfile")
+    h.add_argument("--format", choices=["jsonl", "text"], default="jsonl")
     sub.add_parser("coverage")
     args = ap.parse_args(argv)
     if args.cmd == "hunt":
-        return hunt(args.logfile)
+        return hunt(args.logfile, args.format)
     out = ROOT / "docs" / "coverage.md"
     out.parent.mkdir(exist_ok=True)
     out.write_text(coverage(), encoding="utf-8", newline="\n")
