@@ -1,13 +1,14 @@
 {
   "title": "detection-engineering-lab: test the rules, then replay a simulated intrusion",
   "out": "docs/demo/demo.svg",
-  "width_cols": 116,
+  "accent": "#c92a2a",
+  "width_cols": 66,
   "steps": [
-    {"cmd": "python -m unittest", "max_lines": 6, "keep": "tail", "expect_exit": 0,
-     "colours": [["^OK", "#7ee787"], ["FAIL|Error", "#ff7b72"]]},
+    {"cmd": "python -m unittest", "max_lines": 3, "keep": "tail", "expect_exit": 0,
+     "colours": [["^OK", "#ffffff"], ["FAIL|Error", "#c92a2a"], ["^[-.]+$", "#6e6e6e"]]},
     {"cmd": "python -m detlab hunt data/intrusion-day.jsonl --format text", "max_lines": 12, "expect_exit": 1,
-     "colours": [["^CRITICAL", "#ff7b72"], ["^HIGH", "#ffa657"], ["^MEDIUM", "#e3b341"], ["^# ", "#7d8590"]]},
+     "colours": [["^CRITICAL", "#e03131"], ["^# ", "#ffffff"]]},
     {"cmd": "python tools/results.py --format text", "max_lines": 14, "expect_exit": 0,
-     "colours": [["MISSED|FIRED", "#ff7b72"], ["cases behave as expected", "#7ee787"], ["^Rule", "#7d8590"]]}
+     "colours": [["MISSED|FIRED", "#e03131"], ["cases behave as expected", "#ffffff"], ["^Rule", "#8a8a8a"]]}
   ]
 }

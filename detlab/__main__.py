@@ -1,7 +1,7 @@
 """CLI.
 
   python -m detlab hunt data/intrusion-day.jsonl     # run all rules over a log file (JSON lines)
-  python -m detlab hunt data/intrusion-day.jsonl --format text   # one aligned line per alert
+  python -m detlab hunt data/intrusion-day.jsonl --format text   # one short line per alert (ATT&CK IDs are in the JSON)
   python -m detlab coverage                          # write docs/coverage.md (ATT&CK matrix)
 """
 import argparse
@@ -24,8 +24,7 @@ def hunt(path: str, fmt: str = "jsonl") -> int:
     alerts = run(load_rules(ROOT / "rules"), load_events(path))
     for a in alerts:
         if fmt == "text":
-            print(f"{a.level.upper():<8} {a.rule_id}  {a.events[0]['UtcTime']}  {len(a.events):>2} ev  "
-                  f"{','.join(a.attack):<20} {a.title}")
+            print(f"{a.level.upper():<8} {a.rule_id}  {a.title}")
             continue
         print(json.dumps({"rule": a.rule_id, "level": a.level, "title": a.title,
                           "attack": a.attack, "first_event": a.events[0]["UtcTime"], "events": len(a.events)}))

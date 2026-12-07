@@ -6,12 +6,10 @@ Detection rules written and tested like software: 9 ATT&CK-mapped rules for Wind
 a small Sigma-inspired engine to run them, and a CI gate that fails if any rule misses its true positive or
 fires on its true negative.
 
-![Terminal demo: the test suite passes, a simulated intrusion produces 10 alerts, and the per-rule results table shows 58 of 58 cases behaving as expected](docs/demo/demo.svg)
+<img src="docs/demo/attack-coverage.svg" width="620" alt="ATT&CK coverage: 13 techniques in 7 of 12 tactics, 58 of 58 test cases pass">
 
-The recording above is a real run, rendered by [`tools/render_demo.py`](tools/render_demo.py) from
-[`docs/demo/demo.json`](docs/demo/demo.json). Nothing in it is typed by hand.
-
-![ATT&CK coverage heatmap: 13 techniques across 7 of 12 tactics, each cell shaded by the number of passing test cases](docs/demo/attack-coverage.svg)
+The figure is generated from the rules and test results by [`tools/render_heatmap.py`](tools/render_heatmap.py);
+CI regenerates it and fails if it is out of date. Empty rows are tactics I have no rule for yet.
 
 ## Quickstart (under a minute)
 
@@ -22,12 +20,18 @@ git clone https://github.com/Saivignesh-1177/detection-engineering-lab
 cd detection-engineering-lab
 python -m unittest                                            # 15 tests, every rule against its fixtures
 python -m detlab hunt data/intrusion-day.jsonl --format text  # 10 alerts; exits 1 because 3 are critical
-python tools/results.py                                       # per-rule TP / TN / evasion table
+python tools/results.py --format text                         # per-rule TP / TN / evasion table
 ```
+
+![Terminal recording: the test suite passes, the simulated intrusion produces 10 alerts, and the per-rule table shows 58 of 58 cases behaving as expected](docs/demo/demo.svg)
+
+That recording is a real run of the three commands, captured by [`tools/render_demo.py`](tools/render_demo.py)
+from [`docs/demo/demo.json`](docs/demo/demo.json); nothing in it is typed by hand.
 
 Use `python3` if that is what your system calls it. From a fresh clone on my Windows laptop (Python 3.13),
 clone plus those three commands took about 15 seconds, most of it the clone. `hunt` without `--format text`
-prints one JSON object per alert, which is what you would pipe into something else.
+prints one JSON object per alert, with ATT&CK IDs and the first event time, which is what you would pipe
+into something else.
 
 ## Results
 

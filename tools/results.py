@@ -72,8 +72,9 @@ def main() -> int:
               f"{'quiet' if r['tn_ok'] else 'FIRED'} ({r['tn_events']})",
               f"{r['evasions_ok']}/{r['evasions']}", f"{r['near_misses_ok']}/{r['near_misses']}"] for r in rows]
     if args.format == "text":
-        widths = [max(len(str(x)) for x in col) for col in zip(head, *table)]
-        for line in [head] + table:
+        short = ["Rule", "Level", "TP", "TN", "Evasions", "Near-misses"]
+        widths = [max(len(str(x)) for x in col) for col in zip(short, *table)]
+        for line in [short] + table:
             print("  ".join(str(x).ljust(w) for x, w in zip(line, widths)).rstrip())
     else:
         print("| " + " | ".join(head) + " |")
