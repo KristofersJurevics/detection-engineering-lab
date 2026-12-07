@@ -28,8 +28,9 @@ python tools/results.py --format text                         # per-rule TP / TN
 That recording is a real run of the three commands, captured by [`tools/render_demo.py`](tools/render_demo.py)
 from [`docs/demo/demo.json`](docs/demo/demo.json); nothing in it is typed by hand.
 
-Use `python3` if that is what your system calls it. From a fresh clone on my Windows laptop (Python 3.13),
-clone plus those three commands took about 15 seconds, most of it the clone. `hunt` without `--format text`
+Use `python3` if that is what your system calls it. Following these lines verbatim from a fresh clone on my
+Windows laptop (Python 3.13) took 5.9 seconds, clone included. I also ran the CI steps on Python 3.10 in the
+`python:3.10-slim` container: same results, and the generated files came out byte-identical. `hunt` without `--format text`
 prints one JSON object per alert, with ATT&CK IDs and the first event time, which is what you would pipe
 into something else.
 
