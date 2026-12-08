@@ -44,7 +44,9 @@ For each rule, `run()` sorts the events by `UtcTime`, then for every event:
 4. **Threshold (optional).** Without one, each matching event is an alert. With one, matching events go
    into a sliding window per `group_by` value; the rule alerts when the window holds `count` events, or
    `count` distinct values of the `distinct` field. A list of thresholds means whichever trips first.
-   Each group alerts once per run.
+   Each group alerts once per run by default. A threshold may set `suppress_s`: it can then alert again
+   once that many seconds have elapsed since the group's last alert from any threshold. Windows continue
+   accumulating during suppression. DET-004 uses 3600 seconds for both thresholds.
 
 Unknown modifiers raise `ValueError` when the rule loads, so a typo cannot turn into a rule that silently
 never matches.
@@ -62,6 +64,6 @@ the Python can't drift.
 |---|---|---|
 | Own JSON format, not Sigma YAML | No YAML dependency, and the engine stays small enough to read in one sitting | Not compatible with SigmaHQ rules or pySigma |
 | Load the whole log, sort by time | Threshold windows are simple and deterministic | Memory grows with the file; no streaming |
-| One alert per threshold group per run | No alert storm when a spray continues | A later, separate spray from the same IP is missed |
+| One alert per threshold group per run by default; optional `suppress_s` re-arms | Bounds repeated alerts while allowing later sprays to fire | Continuing activity can alert once per suppression interval; state is not persisted between runs |
 | Case-insensitive matching everywhere | Windows paths and command lines vary in case | Regex classes like `\S` break, because patterns are lowercased; write `[^\s]` |
 | Fixtures are mandatory | A rule without a TP and TN fixture is untested | Adding a rule takes a few more minutes |

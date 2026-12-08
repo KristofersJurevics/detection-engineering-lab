@@ -14,7 +14,8 @@ Selection semantics: every field must match (AND). The values listed for one fie
 A filter removes known-good matches. A threshold turns per-event matches into an aggregate alert.
 Lists mean "any of": a logsource value may list several values, "selection" may be a list of blocks
 (as in Sigma), and "threshold" may be a list. A threshold with "distinct": "Field" counts distinct values
-of that field in the window instead of events. A rule alerts once per group, whichever threshold trips first.
+of that field in the window instead of events. A rule alerts once per group, whichever threshold trips first, unless that threshold has
+``suppress_s``: then the group may alert again after that many seconds since its last alert.
 """
 import json
 import re
@@ -104,7 +105,7 @@ def run(rules: list[Rule], events: list[dict]) -> list[Alert]:
             alerts += [rule.alert([e]) for e in events if rule.matches(e)]
             continue
         windows: dict[tuple, deque] = defaultdict(deque)
-        fired: set[str] = set()
+        fired: dict[str, float] = {}
         for e in events:
             if not rule.matches(e):
                 continue
@@ -115,8 +116,9 @@ def run(rules: list[Rule], events: list[dict]) -> list[Alert]:
                 while _ts(e) - _ts(win[0]) > t["window_s"]:
                     win.popleft()
                 n = len({str(x.get(t["distinct"])).lower() for x in win}) if "distinct" in t else len(win)
-                if n >= t["count"] and key not in fired:
-                    fired.add(key)
+                ready = key not in fired or ("suppress_s" in t and _ts(e) - fired[key] >= t["suppress_s"])
+                if n >= t["count"] and ready:
+                    fired[key] = _ts(e)
                     alerts.append(rule.alert(list(win)))
     return alerts
 

@@ -30,13 +30,15 @@
     {
       "count": 5,
       "window_s": 60,
-      "group_by": "IpAddress"
+      "group_by": "IpAddress",
+      "suppress_s": 3600
     },
     {
       "count": 5,
       "window_s": 600,
       "group_by": "IpAddress",
-      "distinct": "TargetUserName"
+      "distinct": "TargetUserName",
+      "suppress_s": 3600
     }
   ],
   "falsepositives": [

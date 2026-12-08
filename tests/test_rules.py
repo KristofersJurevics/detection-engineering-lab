@@ -46,6 +46,31 @@ class EngineSemantics(unittest.TestCase):
         alerts = run([RULES["DET-004"]], fx["tp"])
         self.assertEqual(len(alerts), 1)
 
+    def test_threshold_rearms_after_suppression(self):
+        from datetime import datetime, timedelta
+
+        fx = json.loads((FIXTURES / "DET-004.json").read_text(encoding="utf-8"))
+        for delays, expected in [([3599], 1), ([3600], 2), ([86400], 2),
+                                 ([3600, 7199], 2), ([3600, 7200], 3)]:
+            with self.subTest(delays=delays):
+                later = []
+                for delay in delays:
+                    for e in fx["tp"][:5]:
+                        ts = datetime.fromisoformat(e["UtcTime"].replace("Z", "+00:00"))
+                        later.append({**e, "UtcTime": (ts + timedelta(seconds=delay)).isoformat()})
+                self.assertEqual(len(run([RULES["DET-004"]], fx["tp"][:5] + later)), expected)
+
+    def test_threshold_without_suppression_still_fires_once(self):
+        from datetime import datetime, timedelta
+
+        spec = {**RULES["DET-004"].spec, "threshold": [
+            {k: v for k, v in t.items() if k != "suppress_s"}
+            for t in RULES["DET-004"].spec["threshold"]]}
+        fx = json.loads((FIXTURES / "DET-004.json").read_text(encoding="utf-8"))
+        later = [{**e, "UtcTime": (datetime.fromisoformat(e["UtcTime"].replace("Z", "+00:00"))
+                                   + timedelta(days=1)).isoformat()} for e in fx["tp"]]
+        self.assertEqual(len(run([Rule(spec)], fx["tp"] + later)), 1)
+
     def test_case_insensitive(self):
         rule = Rule({"id": "X", "title": "x", "level": "low", "selection": {"Image|endswith": "\\CMD.EXE"}})
         self.assertTrue(rule.matches({"Image": "c:\\windows\\cmd.exe"}))

@@ -61,9 +61,11 @@ one per rule, plus a second DET-007 for the System log being cleared after the S
 and nothing else does; the test suite asserts that.
 
 Throughput, `python tools/results.py --bench`: the 45-event day replayed 2,000 times one day apart (90,000
-events) through all 9 rules took 8.6 to 10.8 seconds over three runs on my Windows laptop with Python 3.13,
+events) through all 9 rules, before threshold re-arming, took 8.6 to 10.8 seconds over three runs on my Windows laptop with Python 3.13,
 about 8,000 to 10,000 events per second, single-threaded, everything in memory. That is plenty for a lab and
 for replaying a test dataset, and far too slow to sit in front of a production log pipeline.
+With DET-004 re-arming, the same replay produces 20,000 alerts (10 per simulated day),
+including each day's password spray.
 
 ## Why this exists
 
@@ -104,7 +106,7 @@ tests/evasions.json (bypasses I fixed, near-misses) ─────────�
 - **Tuned filters.** Known-good parents such as SCCM, Defender, and msiexec are filtered, and each filter has a
   true negative proving it works.
 - **Stateful detections.** Sliding-window thresholds grouped by a field (optionally counting distinct values),
-  alerting once per group.
+  alerting once per group by default, with optional suppression intervals to re-arm.
 - **Required metadata.** Severity, ATT&CK mapping, and documented false positives on every rule.
 - **Fail-safe parsing.** Unknown match modifiers raise an error at load time instead of silently never matching.
 - **Generated files are checked.** CI regenerates the rules, fixtures, coverage table and heatmap and fails on
@@ -145,15 +147,16 @@ fit together in under 500 lines of Python, or as a starting point for teaching d
   "attack": ["T1110.001", "T1110.003"],
   "logsource": {"product": "windows", "EventID": [4625, 4771]},
   "selection": [{"EventID": 4625, "LogonType": [3, 8, 10]}, {"EventID": 4771}],
-  "threshold": [{"count": 5, "window_s": 60, "group_by": "IpAddress"},
-                {"count": 5, "window_s": 600, "group_by": "IpAddress", "distinct": "TargetUserName"}],
+  "threshold": [{"count": 5, "window_s": 60, "group_by": "IpAddress", "suppress_s": 3600},
+                {"count": 5, "window_s": 600, "group_by": "IpAddress", "distinct": "TargetUserName", "suppress_s": 3600}],
   "falsepositives": ["Service account with a stale password"]
 }
 ```
 
 Match modifiers: `equals` (default), `contains`, `startswith`, `endswith`, `re`. All of them are case-insensitive
 (patterns are lowercased too, so write `[^\s]` rather than `\S` in a regex). A list means "any of": a logsource value,
-the selection (a list of blocks, as in Sigma), or the threshold. A rule still alerts once per group.
+the selection (a list of blocks, as in Sigma), or the threshold. A rule alerts once per group by default. A threshold with `suppress_s` may alert again once that many
+seconds have passed since the group's last alert (across all thresholds in the rule).
 
 The JSON in `rules/` and `tests/fixtures/` is generated from [`tools/build_content.py`](tools/build_content.py),
 where the regexes are easier to review. Edit that file, then run `python tools/build_content.py`.
@@ -178,8 +181,9 @@ real telemetry, for example from an Atomic Red Team run in an isolated lab.
 ## Limits
 
 - All test data is synthetic. No rule here has been validated against real telemetry yet.
-- A threshold rule alerts once per group for the whole run and never re-arms: replay the same spray from one
-  IP a day later and DET-004 stays quiet. Fine for a single day of logs, wrong for a long-running stream.
+- Threshold rules without `suppress_s` alert once per group for the whole run. DET-004 re-arms after
+  3600 seconds; a continuing spray can therefore alert again each hour. Suppression state lasts only
+  for the current run, and the engine still loads the whole log rather than streaming it.
 - The whole log is loaded into memory and sorted before matching (see "When not to use it").
 - The coverage table and heatmap assign each technique one primary tactic. ATT&CK lists some techniques
   under several (T1053.005 is Execution, Persistence and Privilege Escalation).
